@@ -1,0 +1,35 @@
+<section class="judul">
+  <h1>Daftar tim</h1>
+  <p><%= daftar.length %> dari maksimal <%= maks %> tim.</p>
+</section>
+
+<% if (daftar.length === 0) { %>
+  <p>Belum ada tim. Tambahkan minimal 4 tim untuk menjalankan liga.</p>
+<% } else { %>
+  <div class="gulir">
+    <table class="klasemen">
+      <thead>
+        <tr><th class="kiri">Tim</th><th>Rating</th><th class="kiri">Gaya bermain</th><th class="kiri">Aksi</th></tr>
+      </thead>
+      <tbody>
+        <% daftar.forEach(function (t) { %>
+          <tr>
+            <td class="kiri nama"><%= t.nama %></td>
+            <td><%= t.rating %></td>
+            <td class="kiri"><%= t.gayaBermain %></td>
+            <td class="kiri aksi-baris">
+              <a href="/tim/<%= t.id %>/edit">Ubah</a>
+              <form method="post" action="/tim/<%= t.id %>/hapus" onsubmit="return confirm('Hapus tim <%= t.nama.replace(/'/g, '') %>? Semua pertandingannya ikut terhapus.');">
+                <button type="submit" class="tautan bahaya">Hapus</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<div class="aksi">
+  <a class="tombol" href="/tim/baru">Tambah tim</a>
+</div>

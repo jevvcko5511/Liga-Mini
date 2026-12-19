@@ -1,0 +1,40 @@
+<% if (kosong) { %>
+  <section class="judul">
+    <h1>Hasil pertandingan</h1>
+    <p>Belum ada hasil. <a href="/simulasi">Jalankan simulasi</a> dulu.</p>
+  </section>
+<% } else { %>
+  <section class="judul">
+    <h1>Hasil pekan <%= pekanDipilih %></h1>
+    <p>Dari <%= pekanTerakhir %> pekan, <%= jumlahLaga %> pertandingan.</p>
+  </section>
+
+  <nav class="pekan" aria-label="Pilih pekan">
+    <% for (let p = 1; p <= pekanTerakhir; p++) { %>
+      <a href="/hasil?pekan=<%= p %>" class="<%= p === pekanDipilih ? 'aktif' : '' %>"><%= p %></a>
+    <% } %>
+  </nav>
+
+  <ul class="laga">
+    <% laga.forEach(function (l) { %>
+      <li>
+        <span class="tim kanan <%= l.golKandang > l.golTamu ? 'menang' : '' %>"><%= l.timKandang.nama %></span>
+        <span class="skor"><%= l.golKandang %> - <%= l.golTamu %></span>
+        <span class="tim <%= l.golTamu > l.golKandang ? 'menang' : '' %>"><%= l.timTamu.nama %></span>
+      </li>
+    <% }) %>
+  </ul>
+
+  <h2>Klasemen setelah pekan <%= pekanDipilih %></h2>
+  <%- include('partials/tabel-klasemen', { klasemen: klasemen, juaraSorot: pekanDipilih === pekanTerakhir }) %>
+
+  <% if (statistik) { %>
+    <section class="statistik">
+      <% if (statistik.juara) { %>
+        <div class="kotak"><span class="label">Juara</span><strong><%= statistik.juara.nama %></strong><span><%= statistik.juara.poin %> poin</span></div>
+      <% } %>
+      <div class="kotak"><span class="label">Gol terbanyak</span><strong><%= statistik.topSkor.nama %></strong><span><%= statistik.topSkor.golMasuk %> gol</span></div>
+      <div class="kotak"><span class="label">Paling sering kebobolan</span><strong><%= statistik.palingKebobolan.nama %></strong><span><%= statistik.palingKebobolan.golKemasukan %> gol</span></div>
+    </section>
+  <% } %>
+<% } %>

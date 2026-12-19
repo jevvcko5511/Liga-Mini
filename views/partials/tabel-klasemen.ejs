@@ -1,0 +1,41 @@
+<div class="gulir">
+  <table class="klasemen">
+    <thead>
+      <tr>
+        <th class="kiri">#</th>
+        <th class="kiri">Tim</th>
+        <th title="Main">M</th>
+        <th title="Menang">W</th>
+        <th title="Seri">D</th>
+        <th title="Kalah">L</th>
+        <th title="Gol masuk">GM</th>
+        <th title="Gol kemasukan">GK</th>
+        <th title="Selisih gol">SG</th>
+        <th title="Poin">Poin</th>
+        <th title="Hasil 5 laga terakhir">Form</th>
+        <th title="Rata-rata poin 3 laga terakhir (moving average)">Rata 3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% klasemen.forEach(function (k) { %>
+        <tr class="<%= (juaraSorot && k.posisi === 1) ? 'juara' : '' %>">
+          <td class="kiri"><%= k.posisi %></td>
+          <td class="kiri nama"><%= k.nama %></td>
+          <td><%= k.main %></td>
+          <td><%= k.menang %></td>
+          <td><%= k.seri %></td>
+          <td><%= k.kalah %></td>
+          <td><%= k.golMasuk %></td>
+          <td><%= k.golKemasukan %></td>
+          <td><%= k.selisihGol > 0 ? '+' + k.selisihGol : k.selisihGol %></td>
+          <td class="poin"><%= k.poin %></td>
+          <td>
+            <% k.form.forEach(function (f) { %><span class="form f<%= f %>"><%= f %></span><% }) %>
+          </td>
+          <td><%= k.rataPoinForm.toFixed(2) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<p class="catatan">M = main, W = menang, D = seri, L = kalah, GM = gol masuk, GK = gol kemasukan, SG = selisih gol. Urutan: poin, selisih gol, lalu gol masuk.</p>

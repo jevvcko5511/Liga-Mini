@@ -1,0 +1,21 @@
+<section class="judul">
+  <h1>Jalankan simulasi</h1>
+  <p>Ada <%= jumlahTim %> tim. Liga butuh <%= min %> sampai <%= maks %> tim. Hasil lama akan diganti.</p>
+</section>
+
+<% if (galat) { %>
+  <div class="notif gagal" role="alert"><%= galat %></div>
+<% } %>
+
+<form class="form" method="post" action="/simulasi">
+  <label for="putaran">Sistem kompetisi</label>
+  <select id="putaran" name="putaran">
+    <option value="1">Satu putaran (tiap tim ketemu sekali)</option>
+    <option value="2">Dua putaran (kandang dan tandang)</option>
+  </select>
+
+  <div class="aksi">
+    <button class="tombol" type="submit">Mainkan musim</button>
+    <a class="tombol sekunder" href="/tim">Atur tim dulu</a>
+  </div>
+</form>

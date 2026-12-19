@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Liga Mini</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="atas">
+    <div class="wadah atas-isi">
+      <a class="merek" href="/">Liga Mini</a>
+      <nav class="menu">
+        <a href="/" class="<%= halamanAktif === '/' ? 'aktif' : '' %>">Beranda</a>
+        <a href="/tim" class="<%= halamanAktif.startsWith('/tim') ? 'aktif' : '' %>">Tim</a>
+        <a href="/simulasi" class="<%= halamanAktif === '/simulasi' ? 'aktif' : '' %>">Simulasi</a>
+        <a href="/hasil" class="<%= halamanAktif === '/hasil' ? 'aktif' : '' %>">Hasil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wadah">
+    <% if (pesan) { %>
+      <div class="notif <%= jenisPesan %>" role="status"><%= pesan %></div>
+    <% } %>
+
+    <%- body %>
+  </main>
+
+  <footer class="wadah kaki">
+    Liga Mini &middot; Node.js, Express, EJS, Sequelize
+  </footer>
+</body>
+</html>

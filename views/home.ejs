@@ -1,0 +1,43 @@
+<section class="judul">
+  <h1>Klasemen liga</h1>
+  <% if (sudahSimulasi) { %>
+    <p>Setelah <%= pekanDipilih %> pekan, <%= jumlahLaga %> pertandingan.</p>
+  <% } else { %>
+    <p>Belum ada pertandingan. Jalankan simulasi untuk mengisi klasemen.</p>
+  <% } %>
+</section>
+
+<%- include('partials/tabel-klasemen', { klasemen: klasemen, juaraSorot: sudahSimulasi }) %>
+
+<% if (statistik) { %>
+  <section class="statistik">
+    <div class="kotak">
+      <span class="label">Juara</span>
+      <strong><%= statistik.juara ? statistik.juara.nama : '-' %></strong>
+      <span><%= statistik.juara ? statistik.juara.poin + ' poin' : 'Belum ditentukan' %></span>
+    </div>
+    <div class="kotak">
+      <span class="label">Gol terbanyak</span>
+      <strong><%= statistik.topSkor.nama %></strong>
+      <span><%= statistik.topSkor.golMasuk %> gol</span>
+    </div>
+    <div class="kotak">
+      <span class="label">Paling sering kebobolan</span>
+      <strong><%= statistik.palingKebobolan.nama %></strong>
+      <span><%= statistik.palingKebobolan.golKemasukan %> gol</span>
+    </div>
+  </section>
+<% } %>
+
+<div class="aksi">
+  <a class="tombol" href="/simulasi">Jalankan simulasi</a>
+  <a class="tombol sekunder" href="/tim/baru">Tambah tim</a>
+  <% if (sudahSimulasi) { %><a class="tombol sekunder" href="/hasil">Lihat hasil per pekan</a><% } %>
+</div>
+
+<% if (laporan) { %>
+  <p class="catatan">
+    Laporan klasemen terakhir tersimpan di file (<%= new Date(laporan.dibuatPada).toLocaleString('id-ID') %>),
+    juara: <%= laporan.juara %>. <a href="/laporan.json">Unduh JSON</a>
+  </p>
+<% } %>

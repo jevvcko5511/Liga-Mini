@@ -1,0 +1,55 @@
+{
+  "dibuatPada": "2026-12-19T15:15:02.245Z",
+  "jumlahPekan": 6,
+  "juara": "UPNVJ FC",
+  "klasemen": [
+    {
+      "posisi": 1,
+      "tim": "UPNVJ FC",
+      "main": 6,
+      "menang": 5,
+      "seri": 0,
+      "kalah": 1,
+      "golMasuk": 16,
+      "golKemasukan": 8,
+      "selisihGol": 8,
+      "poin": 15
+    },
+    {
+      "posisi": 2,
+      "tim": "BRAWIJAYA FC",
+      "main": 6,
+      "menang": 2,
+      "seri": 2,
+      "kalah": 2,
+      "golMasuk": 14,
+      "golKemasukan": 13,
+      "selisihGol": 1,
+      "poin": 8
+    },
+    {
+      "posisi": 3,
+      "tim": "ITB FC",
+      "main": 6,
+      "menang": 1,
+      "seri": 2,
+      "kalah": 3,
+      "golMasuk": 4,
+      "golKemasukan": 8,
+      "selisihGol": -4,
+      "poin": 5
+    },
+    {
+      "posisi": 4,
+      "tim": "UI FC",
+      "main": 6,
+      "menang": 1,
+      "seri": 2,
+      "kalah": 3,
+      "golMasuk": 7,
+      "golKemasukan": 12,
+      "selisihGol": -5,
+      "poin": 5
+    }
+  ]
+}

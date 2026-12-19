@@ -1,0 +1,31 @@
+<section class="judul">
+  <h1><%= edit ? 'Ubah tim' : 'Tambah tim' %></h1>
+  <p>Rating 1 sampai 10. Tim dengan rating tinggi lebih sering menang, tapi hasilnya tetap acak.</p>
+</section>
+
+<% if (galat.length) { %>
+  <div class="notif gagal" role="alert">
+    <% galat.forEach(function (g) { %><div><%= g %></div><% }) %>
+  </div>
+<% } %>
+
+<form class="form" method="post" action="<%= aksi %>">
+  <label for="nama">Nama tim</label>
+  <input id="nama" name="nama" type="text" maxlength="30" required value="<%= tim.nama %>">
+
+  <label for="rating">Rating (1 sampai 10)</label>
+  <input id="rating" name="rating" type="number" min="1" max="10" step="1" required value="<%= tim.rating %>">
+
+  <label for="gayaBermain">Gaya bermain</label>
+  <select id="gayaBermain" name="gayaBermain">
+    <% gaya.forEach(function (g) { %>
+      <option value="<%= g %>" <%= tim.gayaBermain === g ? 'selected' : '' %>><%= g %></option>
+    <% }) %>
+  </select>
+  <p class="catatan">Menyerang: serangan +15%, pertahanan -10%. Bertahan: kebalikannya. Seimbang: tanpa perubahan.</p>
+
+  <div class="aksi">
+    <button class="tombol" type="submit"><%= edit ? 'Simpan perubahan' : 'Tambah tim' %></button>
+    <a class="tombol sekunder" href="/tim">Batal</a>
+  </div>
+</form>

@@ -1,0 +1,114 @@
+:root {
+  --rumput: #17422b;
+  --rumput-terang: #2c6b47;
+  --kertas: #f4f7f4;
+  --putih: #ffffff;
+  --tinta: #14231a;
+  --abu: #5d6b62;
+  --garis: #d3ddd5;
+  --kuning: #f2c230;
+  --merah: #b8342b;
+  --hijau-ok: #2f7d4f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--kertas);
+  color: var(--tinta);
+  line-height: 1.5;
+}
+
+.wadah { width: min(960px, 100% - 2rem); margin-inline: auto; }
+
+/* ---------- Header ---------- */
+.atas { background: var(--rumput); border-bottom: 4px solid var(--kuning); }
+.atas-isi { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 0.75rem; }
+.merek { color: var(--putih); font: 700 1.6rem/1 "Arial Narrow", "Barlow Condensed", Impact, sans-serif; text-decoration: none; letter-spacing: 0.02em; }
+.menu { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.menu a { color: #dbe9de; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 4px; }
+.menu a:hover { background: var(--rumput-terang); color: var(--putih); }
+.menu a.aktif { background: var(--putih); color: var(--rumput); font-weight: 600; }
+
+main { padding-block: 1.5rem 2.5rem; }
+
+/* ---------- Teks ---------- */
+h1, h2 { font-family: "Arial Narrow", "Barlow Condensed", Impact, sans-serif; letter-spacing: 0.01em; margin: 0 0 0.25rem; }
+h1 { font-size: 2.2rem; line-height: 1.1; }
+h2 { font-size: 1.5rem; margin-top: 2rem; margin-bottom: 0.75rem; }
+.judul { margin-bottom: 1.25rem; }
+.judul p { margin: 0.25rem 0 0; color: var(--abu); }
+a { color: var(--rumput-terang); }
+.catatan { color: var(--abu); font-size: 0.85rem; margin: 0.6rem 0 0; }
+
+/* ---------- Notifikasi ---------- */
+.notif { padding: 0.7rem 1rem; border-radius: 4px; margin-bottom: 1.25rem; border-left: 5px solid; background: var(--putih); }
+.notif.sukses { border-color: var(--hijau-ok); }
+.notif.gagal { border-color: var(--merah); }
+
+/* ---------- Tabel ---------- */
+.gulir { overflow-x: auto; background: var(--putih); border: 1px solid var(--garis); border-radius: 6px; }
+table.klasemen { width: 100%; border-collapse: collapse; min-width: 640px; font-variant-numeric: tabular-nums; }
+.klasemen th, .klasemen td { padding: 0.55rem 0.6rem; text-align: center; border-bottom: 1px solid var(--garis); }
+.klasemen thead th { background: var(--rumput); color: var(--putih); font-weight: 600; font-size: 0.9rem; }
+.klasemen tbody tr:last-child td { border-bottom: 0; }
+.klasemen .kiri { text-align: left; }
+.klasemen .nama { font-weight: 600; }
+.klasemen .poin { font-weight: 700; font-size: 1.05rem; }
+.klasemen tr.juara td { background: #fdf3cc; }
+.klasemen tr.juara td:first-child { box-shadow: inset 5px 0 0 var(--kuning); }
+
+.form-hasil, .form { }
+.form { display: grid; gap: 0.4rem; max-width: 420px; background: var(--putih); border: 1px solid var(--garis); border-radius: 6px; padding: 1.25rem; }
+.form label { font-weight: 600; margin-top: 0.6rem; }
+.form input, .form select { padding: 0.55rem 0.7rem; border: 1px solid #aebcb2; border-radius: 4px; font: inherit; background: var(--putih); }
+.form input:focus, .form select:focus, .tombol:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
+
+.form-chip { display: inline-block; }
+.form span.form { display: inline-block; }
+.klasemen .form { display: inline-block; width: 1.35rem; height: 1.35rem; line-height: 1.35rem; margin: 0 1px; border-radius: 3px; font-size: 0.72rem; font-weight: 700; color: var(--putih); padding: 0; background: none; border: 0; max-width: none; }
+.fM { background: var(--hijau-ok) !important; }
+.fS { background: #8a948d !important; }
+.fK { background: var(--merah) !important; }
+
+/* ---------- Tombol ---------- */
+.aksi { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.tombol { display: inline-block; background: var(--rumput); color: var(--putih); border: 2px solid var(--rumput); padding: 0.55rem 1.1rem; border-radius: 4px; font: 600 1rem/1.3 inherit; text-decoration: none; cursor: pointer; }
+.tombol:hover { background: var(--rumput-terang); border-color: var(--rumput-terang); }
+.tombol.sekunder { background: transparent; color: var(--rumput); }
+.tombol.sekunder:hover { background: var(--putih); }
+.tautan { background: none; border: 0; padding: 0; font: inherit; color: var(--rumput-terang); text-decoration: underline; cursor: pointer; }
+.tautan.bahaya { color: var(--merah); }
+.aksi-baris { display: flex; gap: 1rem; align-items: center; }
+.aksi-baris form { margin: 0; }
+
+/* ---------- Statistik ---------- */
+.statistik { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+.kotak { background: var(--putih); border: 1px solid var(--garis); border-top: 4px solid var(--rumput); border-radius: 4px; padding: 0.8rem 1rem; display: grid; gap: 0.1rem; }
+.kotak .label { color: var(--abu); font-size: 0.85rem; }
+.kotak strong { font: 700 1.4rem/1.2 "Arial Narrow", "Barlow Condensed", Impact, sans-serif; }
+
+/* ---------- Hasil pertandingan ---------- */
+.pekan { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+.pekan a { min-width: 2.4rem; text-align: center; padding: 0.35rem 0.6rem; border: 1px solid var(--garis); background: var(--putih); border-radius: 4px; text-decoration: none; color: var(--tinta); font-weight: 600; }
+.pekan a:hover { border-color: var(--rumput); }
+.pekan a.aktif { background: var(--rumput); border-color: var(--rumput); color: var(--putih); }
+
+.laga { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.laga li { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; background: var(--putih); border: 1px solid var(--garis); border-radius: 6px; padding: 0.7rem 1rem; }
+.laga .tim.kanan { text-align: right; }
+.laga .tim.menang { font-weight: 700; }
+.laga .skor { background: var(--rumput); color: var(--putih); font: 700 1.3rem/1 "Arial Narrow", "Barlow Condensed", Impact, sans-serif; padding: 0.45rem 0.9rem; border-radius: 4px; min-width: 5rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+.kaki { color: var(--abu); font-size: 0.85rem; padding-bottom: 2rem; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.8rem; }
+  .laga li { grid-template-columns: 1fr; text-align: center; gap: 0.4rem; }
+  .laga .tim.kanan { text-align: center; }
+  .laga .skor { justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
